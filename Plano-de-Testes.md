@@ -6,7 +6,9 @@ A jornada escolhida é a de um colaborador que solicita um dia de licença no Or
 
 O projeto externo em Playwright descreve um teste de sistema pela interface web. O roteiro inclui login, preenchimento do formulário de licença e verificação da confirmação de envio. A consulta a **My Leave** não aparece no cenário publicado. Para a jornada deste trabalho, a verificação proposta é localizar o pedido na lista e conferir se o tipo de licença e a data correspondem aos dados informados no formulário.
 
-A documentação oficial do OrangeHRM indica o uso de PHPUnit para executar a suíte do projeto. A identificação dos tipos de teste do módulo **Leave** depende da leitura dos arquivos da versão que será usada no trabalho. Para cada caso analisado, serão registrados o cenário, as dependências utilizadas e o resultado que o teste verifica.
+No código oficial do OrangeHRM, o método `testSearchLeaveEntitlementsSorting()`, da classe `LeaveEntitlementDaoTest`, verifica se a consulta de direitos de licença retorna os registros em ordem decrescente pelo nome do tipo de licença. O teste carrega dados de uma fixture e executa a consulta com o DAO real, por isso foi classificado como teste de integração. A verificação confere a quantidade de registros e compara cada resultado com o registro esperado na mesma posição. O caso cobre a ordenação da consulta. O envio de uma solicitação e sua exibição em **My Leave** ficam fora desse cenário.
+
+Fonte: https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLeavePlugin/test/Dao/LeaveEntitlementDaoTest.php
 
 ### Fontes consultadas
 
