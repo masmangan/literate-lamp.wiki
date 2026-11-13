@@ -8,6 +8,8 @@ O projeto externo utiliza Playwright para executar um teste de sistema pela inte
 
 No código oficial do OrangeHRM, o método `testSearchLeaveEntitlementsSorting()`, da classe `LeaveEntitlementDaoTest`, verifica se a consulta de direitos de licença retorna os registros em ordem decrescente pelo nome do tipo de licença. O teste carrega dados de uma fixture e executa a consulta com o DAO real, por isso foi classificado como teste de integração. A verificação confere a quantidade de registros e compara cada resultado com o registro esperado na mesma posição. O caso cobre a ordenação da consulta. O envio de uma solicitação e sua exibição em **My Leave** ficam fora desse cenário.
 
+Como ponto positivo, o teste oficial utiliza dados preparados em uma fixture e verifica tanto a quantidade de registros quanto a correspondência entre as posições das listas esperada e retornada. Essas verificações ajudam a detectar resultados incompletos e erros de ordenação. O método analisado cobre a ordem decrescente pelo nome do tipo de licença. Para avaliar a cobertura dessa consulta, também seria necessário verificar casos com ordem crescente, resultado vazio e nomes iguais. Esses cenários não aparecem no método analisado, mas podem estar presentes em outros testes da suíte.
+
 Fonte: https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLeavePlugin/test/Dao/LeaveEntitlementDaoTest.php
 
 ### Fontes consultadas
