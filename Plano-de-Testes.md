@@ -20,15 +20,28 @@ Fonte: https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLea
 
 ### Casos de teste planejados
 
-#### CT-UNI-01 — Conversão de nomes de status
+#### CT-UNI-01 — Converter vários nomes de status
 
 **Nível:** unitário.
 
-**Objetivo:** verificar a conversão de nomes de status em identificadores pelo método `getLeaveStatusesByNames()` de `LeaveRequestService`.
+**Objetivo:** verificar se `getLeaveStatusesByNames()`, de `LeaveRequestService`, converte vários nomes de status nos identificadores correspondentes, mantendo a ordem recebida.
 
-**Técnica:** particionamento de equivalência, considerando nomes válidos e inválidos.
+**Relação com a jornada:** os status são usados para identificar a situação dos pedidos acompanhados pelo colaborador.
 
-**Preparação:** simular o retorno de `getAllLeaveStatusesAssoc()` com os valores `1 => PENDING APPROVAL` e `2 => SCHEDULED`.
+**Técnica:** particionamento de equivalência, considerando uma lista com vários nomes válidos.
+
+**Preparação:** simular o retorno de `getAllLeaveStatusesAssoc()` com `1 => PENDING APPROVAL` e `2 => SCHEDULED`.
+
+**Entrada:** `['SCHEDULED', 'PENDING APPROVAL']`.
+
+**Passos:**
+1. Preparar o serviço com o método de consulta dos status simulado.
+2. Chamar o método real `getLeaveStatusesByNames()` com a entrada definida.
+3. Comparar o retorno com o resultado esperado.
+
+**Resultado esperado:** `[2, 1]`, mantendo a correspondência e a ordem dos nomes informados.
+
+**Automação planejada:** PHP com PHPUnit, exercitando o código original do OrangeHRM. A execução será integrada ao Maven junto aos testes Java.
 
 #### CT-SIS-02 — Solicitar um dia de licença e consultar o pedido
 
