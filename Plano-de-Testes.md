@@ -64,6 +64,32 @@ Fonte: https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLea
 
 **Relação com a jornada:** os status identificam a situação dos pedidos que o colaborador acompanha.
 
+#### CT-INT-01 — Criar e consultar um pedido pela API
+
+**Nível proposto:** integração, verificando a comunicação da automação Java com a API real do OrangeHRM e a recuperação do pedido criado.
+
+**Objetivo:** verificar se um pedido enviado pela API pode ser consultado com os dados correspondentes.
+
+**Técnica:** particionamento de equivalência, utilizando uma solicitação válida.
+
+**Pré-condições:** sessão autenticada, tipo de licença disponível, saldo suficiente e um dia útil sem conflito com outro pedido.
+
+**Dados:** identificador de um tipo de licença válido, datas de início e fim iguais e duração de um dia completo.
+
+**Passos:**
+1. Preparar a autenticação e os dados da solicitação.
+2. Enviar o pedido por POST para `/api/v2/leave/leave-requests`.
+3. Obter o identificador do pedido criado.
+4. Consultar o pedido por GET em `/api/v2/leave/leave-requests/{leaveRequestId}`.
+5. Comparar os dados consultados com os dados enviados.
+6. Cancelar o pedido criado pelo teste ao finalizar.
+
+**Resultado esperado:** a criação é aceita e a consulta retorna o mesmo pedido, com tipo de licença, datas e duração correspondentes aos dados enviados.
+
+**Automação planejada:** Java, JUnit e REST Assured, com execução pelo Maven.
+
+**Detalhes a confirmar na implementação:** formato do corpo da requisição, autenticação, códigos HTTP e procedimento de cancelamento.
+
 ### Fontes consultadas
 
 Issue de planejamento  
