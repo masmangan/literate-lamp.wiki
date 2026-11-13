@@ -30,6 +30,30 @@ Fonte: https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLea
 
 **Preparação:** simular o retorno de `getAllLeaveStatusesAssoc()` com os valores `1 => PENDING APPROVAL` e `2 => SCHEDULED`.
 
+#### CT-SIS-02 — Solicitar um dia de licença e consultar o pedido
+
+**Nível:** sistema.
+
+**Objetivo:** verificar se um pedido válido é registrado e aparece em My Leave.
+
+**Técnica:** particionamento de equivalência, utilizando dados válidos.
+
+**Pré-condições:** usuário autenticado, tipo de licença disponível, saldo suficiente e um dia útil sem conflito com outro pedido.
+
+**Dados:** tipo de licença disponível, mesma data de início e fim e comentário que identifique a execução do teste.
+
+**Passos:**
+1. Acessar Leave → Apply.
+2. Selecionar o tipo de licença.
+3. Informar a mesma data de início e fim, com duração de um dia completo.
+4. Preencher o comentário e clicar em Apply.
+5. Acessar My Leave e ajustar os filtros para incluir a data solicitada.
+6. Localizar o pedido e conferir seus dados.
+
+**Resultado esperado:** o pedido aparece em My Leave com o tipo de licença, a data e a duração de um dia correspondentes aos dados enviados.
+
+**Automação planejada:** Java, Selenium WebDriver e JUnit, com execução pelo Maven.
+
 **Entradas e resultados esperados:**
 
 - `['PENDING APPROVAL']` deve retornar `[1]`.
