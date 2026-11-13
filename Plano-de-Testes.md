@@ -14,6 +14,8 @@ No código oficial do OrangeHRM, o método `testSearchLeaveEntitlementsSorting()
 
 Como ponto positivo, o teste oficial utiliza dados preparados em uma fixture e verifica tanto a quantidade de registros quanto a correspondência entre as posições das listas esperada e retornada. Essas verificações ajudam a detectar resultados incompletos e erros de ordenação. O método analisado cobre a ordem decrescente pelo nome do tipo de licença. Para avaliar a cobertura dessa consulta, também seria necessário verificar casos com ordem crescente, resultado vazio e nomes iguais. Esses cenários não aparecem no método analisado, mas podem estar presentes em outros testes da suíte.
 
+Também foi analisado o método `testGetLeaveStatusByNames()`, da classe `LeaveRequestServiceTest`. Ele verifica se o nome de status `SCHEDULED` é convertido para o identificador `2` e se um nome inválido provoca uma `InvalidArgumentException`. O caso foi classificado como teste unitário porque simula o método que fornece os status, isolando a lógica de conversão. Como ponto positivo, cobre entradas válidas e inválidas. No método analisado, há apenas um exemplo de cada situação. Outros casos a considerar são uma lista vazia e uma lista com vários status.
+
 Fonte: https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLeavePlugin/test/Dao/LeaveEntitlementDaoTest.php
 
 ### Fontes consultadas
