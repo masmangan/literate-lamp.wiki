@@ -2,6 +2,10 @@
 
 A jornada escolhida é a de um colaborador que solicita um dia de licença no OrangeHRM e consulta o pedido em **My Leave** para confirmar que ele foi registrado. Para realizar o fluxo principal, o colaborador deve estar autenticado, ter um tipo de licença disponível e saldo suficiente. Em **Leave → Apply**, ele seleciona o tipo de licença, informa a mesma data para o início e o fim, envia a solicitação e procura o pedido em **My Leave**.
 
+### Fluxo alternativo — Tipo de licença obrigatório
+
+O colaborador informa as datas de início e fim, mantém o campo **Leave Type** sem seleção e clica em **Apply**. O sistema exibe a mensagem **Required** abaixo do campo, indicando que é necessário selecionar um tipo de licença para continuar.
+
 ### Levantamento inicial de testes existentes
 
 O projeto externo utiliza Playwright para executar um teste de sistema pela interface web. No arquivo `MyTestRunner.spec.js`, o teste realiza login e chama os métodos de navegação e preenchimento da solicitação. Em `LeavePage.js`, há uma verificação de que o texto “Apply Leave” está visível. O método `applyLeave()` preenche o formulário e termina com um clique direito no botão Apply, escolhido pelo autor para evitar o envio e o desconto do saldo. Assim, o código analisado cobre a abertura da tela e o preenchimento, mas deixa sem verificação a criação do pedido e sua exibição em **My Leave**. Outra limitação é a dependência do tipo de licença `CAN - Personal`, de dias fixos no calendário e de seletores baseados na posição dos elementos.
