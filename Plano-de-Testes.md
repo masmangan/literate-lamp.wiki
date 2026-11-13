@@ -18,6 +18,28 @@ Também foi analisado o método `testGetLeaveStatusByNames()`, da classe `LeaveR
 
 Fonte: https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLeavePlugin/test/Dao/LeaveEntitlementDaoTest.php
 
+### Casos de teste planejados
+
+#### CT-UNI-01 — Conversão de nomes de status
+
+**Nível:** unitário.
+
+**Objetivo:** verificar a conversão de nomes de status em identificadores pelo método `getLeaveStatusesByNames()` de `LeaveRequestService`.
+
+**Técnica:** particionamento de equivalência, considerando nomes válidos e inválidos.
+
+**Preparação:** simular o retorno de `getAllLeaveStatusesAssoc()` com os valores `1 => PENDING APPROVAL` e `2 => SCHEDULED`.
+
+**Entradas e resultados esperados:**
+
+- `['PENDING APPROVAL']` deve retornar `[1]`.
+- `['PENDING APPROVAL', 'SCHEDULED']` deve retornar `[1, 2]`.
+- `['INVALID STATUS NAME']` deve lançar `InvalidArgumentException`.
+
+**Procedimento:** preparar o serviço com a dependência simulada, chamar o método para cada entrada e verificar o retorno ou a exceção.
+
+**Relação com a jornada:** os status identificam a situação dos pedidos que o colaborador acompanha.
+
 ### Fontes consultadas
 
 Issue de planejamento  
