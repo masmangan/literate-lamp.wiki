@@ -68,31 +68,34 @@ A análise dos três exemplos foi realizada por leitura do código. Esses testes
 
 **Automação planejada:** PHP com PHPUnit, exercitando o código original do OrangeHRM. A execução será integrada ao Maven junto aos testes Java.
 
-#### CT-INT-01 — Criar e consultar um pedido pela API
+#### CT-INT-01 — Consultar direitos de licença do colaborador
 
-**Nível proposto:** integração entre o cliente de teste Java e a API real do OrangeHRM, verificando o registro e a recuperação do pedido.
+**Nível:** integração entre o DAO e o banco de teste do OrangeHRM.
 
-**Objetivo:** verificar se um pedido enviado pela API pode ser consultado com os dados correspondentes.
+**Objetivo:** verificar se `getValidLeaveEntitlements()` retorna os direitos de licença correspondentes ao colaborador, ao tipo e ao período consultados.
 
-**Técnica:** particionamento de equivalência, utilizando uma solicitação válida.
+**Relação com a jornada:** a consulta identifica direitos de licença disponíveis para o período da solicitação.
 
-**Pré-condições:** sessão autenticada, tipo de licença disponível, saldo suficiente e um dia útil sem conflito com outro pedido.
+**Técnica:** particionamento de equivalência, considerando registros que atendem aos filtros e registros que devem ser excluídos.
 
-**Dados:** identificador de um tipo de licença válido, datas de início e fim iguais e duração de um dia completo.
+**Pré-condições:** instalação de teste do OrangeHRM com banco exclusivo para testes.
+
+**Dados preparados:**
+- Um direito de licença do colaborador A, tipo X, válido durante todo o período consultado.
+- Um direito do colaborador B, tipo X, no mesmo período.
+- Um direito do colaborador A, tipo Y, no mesmo período.
+- Um direito do colaborador A, tipo X, em período totalmente separado da consulta.
 
 **Passos:**
-1. Preparar a autenticação e os dados da solicitação.
-2. Enviar o pedido por POST para `/api/v2/leave/leave-requests`.
-3. Obter o identificador do pedido criado.
-4. Consultar o pedido por GET em `/api/v2/leave/leave-requests/{leaveRequestId}`.
-5. Comparar os dados consultados com os dados enviados.
-6. Cancelar o pedido criado pelo teste ao finalizar.
+1. Carregar os registros no banco de teste.
+2. Instanciar o DAO real.
+3. Chamar `getValidLeaveEntitlements()` para o colaborador A, tipo X e período definido.
+4. Conferir a quantidade e os identificadores dos registros retornados.
+5. Restaurar os dados ao final do teste.
 
-**Resultado esperado:** a criação é aceita e a consulta retorna o mesmo pedido, com tipo de licença, datas e duração correspondentes aos dados enviados.
+**Resultado esperado:** retornar somente o primeiro registro, correspondente ao colaborador, tipo e período consultados.
 
-**Automação planejada:** Java, JUnit e REST Assured, com execução pelo Maven.
-
-**Detalhes a confirmar na implementação:** autenticação, corpo da requisição, códigos HTTP, campos da resposta e procedimento de cancelamento. A classificação como integração considera a comunicação entre o cliente e a API. O teste pela API também pode ser classificado como teste de sistema, conforme a definição adotada na disciplina.
+**Automação planejada:** PHP com PHPUnit, usando o DAO e o banco reais do OrangeHRM. A execução será integrada ao Maven junto aos testes Java.
 
 #### CT-SIS-01 — Tipo de licença obrigatório
 
