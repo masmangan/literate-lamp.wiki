@@ -32,6 +32,36 @@ https://github.com/masmangan/literate-lamp/commit/4c31b4848fbee847bbfe4abe173933
 
 <img width="2320" height="856" alt="image" src="https://github.com/user-attachments/assets/2f35d361-dd6b-4cac-ad0a-bd647ae39dea" />
 
+### CT-SIS-02 — Solicitar um dia de licença e consultar o pedido
+
+**Data:** 14/11/2026.
+
+**Ambiente:** demonstração pública do OrangeHRM OS 5.9, Chrome 157, OpenJDK 24, Selenium 4.52.0 e JUnit 5.11.4.
+
+**Preparação:** colaborador John Doe com 2 dias de CAN - Personal disponíveis no período de 2026 e sem pedido ativo conflitante para a data escolhida.
+
+**Dados:** CAN - Personal, início e fim em 30/11/2026, duração de um dia completo e comentário com identificador gerado para a execução.
+
+**Procedimento:** autenticar, enviar a solicitação, acessar My Leave, filtrar pela data e conferir o pedido. Ao finalizar, cancelar o pedido criado.
+
+**Resultado esperado:** localizar o pedido com o tipo, a data e a duração informados e realizar seu cancelamento.
+
+**Resultado observado:** o teste localizou o pedido pendente, conferiu o tipo, a data e a duração de 1 dia e executou o cancelamento. A verificação de cancelamento procura um registro com os mesmos dados e status Cancelled. Como o ambiente mantém pedidos cancelados de execuções anteriores, essa verificação ainda precisa identificar exclusivamente o pedido recém-criado.
+
+**Situação:** passou na execução observada, com a limitação de identificação do cancelamento descrita acima.
+
+**Validação conjunta pelo Maven:**
+
+```text
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+**Observação do ambiente:** foi exibido um aviso de compatibilidade entre o CDP 157 do Chrome e o suporte CDP 156 do Selenium. A execução dos dois testes terminou com sucesso.
+
+**Código do teste:**  
+https://github.com/masmangan/literate-lamp/commit/12413b78442acb4cdb7406834d56f00902f4930b
+
 ### Uso de IA
 
 Usei o Codex (OpenAI) para auxiliar na implementação, no diagnóstico da falha e na redação deste registro.
