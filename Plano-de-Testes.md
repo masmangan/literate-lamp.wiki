@@ -1,6 +1,6 @@
 ## Solicitação de licença — Issue #1
 
-**Responsável:** @fernandoEK  
+**Responsável:** Fernando Kunst ([@fernandoEK](https://github.com/fernandoEK))  
 **Issue:** https://github.com/masmangan/literate-lamp/issues/1
 
 ### Jornada do usuário
