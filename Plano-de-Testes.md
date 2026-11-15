@@ -19,6 +19,12 @@ Como colaborador, quero solicitar um dia de licença e consultar o pedido em **M
 
 **Fluxo alternativo — Tipo de licença obrigatório:** o colaborador informa as datas, mantém **Leave Type** sem seleção e clica em **Apply**. O sistema exibe **Required** abaixo do campo e mantém o formulário disponível para correção. A mensagem foi observada em uma verificação manual no servidor de demonstração.
 
+**Critérios de aceitação:**
+
+- Dado um colaborador autenticado com saldo do tipo de licença escolhido, quando ele enviar uma solicitação de um dia com o mesmo início e fim, então o sistema confirma o envio e o pedido aparece em **My Leave** com o tipo, a data, a duração de um dia e situação **Pending Approval**.
+- Dado o formulário **Leave → Apply** aberto com as datas informadas, quando o colaborador enviar a solicitação sem selecionar **Leave Type**, então o sistema exibe **Required** abaixo do campo e mantém o formulário disponível para correção.
+- Dado um pedido pendente criado pelo colaborador, quando ele cancelar esse pedido, então a página de detalhes do mesmo pedido passa a apresentar **Cancelled**.
+
 ### Análise dos testes existentes
 
 #### Tipos de teste disponíveis no código original
@@ -68,6 +74,8 @@ A análise dos exemplos apresentados foi realizada por leitura do código. Esses
 **Relação com a jornada:** a conversão de status dá suporte à seleção das situações dos pedidos consultados.
 
 **Técnica:** particionamento de equivalência: lista com nomes válidos e lista contendo nome inexistente.
+
+**Duble:** stub parcial do próprio serviço, substituindo apenas `getAllLeaveStatusesAssoc()`, com verificação de comportamento sobre a quantidade de chamadas ao método substituído. O duble se justifica porque esse método obtém os status pelo `LeaveRequestDao`, que acessa o banco de dados; a lógica de conversão sob teste permanece a original.
 
 **Pré-condições:** código e dependências PHP do OrangeHRM disponíveis no ambiente de teste.
 
@@ -123,6 +131,8 @@ Os cinco registros têm saldo positivo e não estão excluídos. A tabela cobre 
 3. Chamar `getValidLeaveEntitlements()` para o colaborador A, tipo X e período definido.
 4. Conferir a quantidade e os identificadores dos registros retornados.
 5. Encerrar a conexão ao final do teste, eliminando a tabela temporária e os dados preparados.
+
+Os passos seguem o roteiro de teste de integração com banco de dados trabalhado na disciplina: garantir o estado inicial adequado, conectar ao banco, aplicar os casos de teste, encerrar a conexão e verificar os resultados. O banco utilizado é específico para testes, independente de qualquer instalação de produção.
 
 **Resultado esperado após a revisão:** retornar os IDs `[1, 5]`, em ordem crescente: o registro válido original e o registro no limite inicial inclusivo. O resultado original `[1]` corresponde à versão anterior com quatro registros.
 

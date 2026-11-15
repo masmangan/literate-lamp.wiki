@@ -165,3 +165,24 @@ Os quatro identificadores de casos foram mantidos. O CT-UNI-01 possui agora dois
 **Ocorrências anteriores à aprovação:** na tentativa concluída às 17h40, a camada `.oxd-form-loader` interceptou cliques nos dois testes Java. Foram acrescentadas esperas pela liberação do formulário e repetição do clique quando interceptado dentro do tempo limite. Na tentativa concluída às 17h44, o CT-SIS-01 passou, mas CAN - Personal não estava disponível para seleção no CT-SIS-02; o teste parou antes de enviar pedido. O participante restaurou a pré-condição e confirmou a disponibilidade do tipo antes da execução aprovada. Não foi determinada a causa da alteração dos dados no servidor compartilhado.
 
 A execução aprovada valida a versão revisada nesses cenários e condições. As limitações de banco reduzido, cobertura parcial e ambiente público compartilhado permanecem. O trecho de console foi fornecido pelo participante; não foram inventados identificadores de pedido nem resultados adicionais.
+
+#### Cobertura de código dos testes PHP
+
+Medição realizada em 15/11/2026 sobre o código em `414e80f`, com apoio do Claude Code, usando PHPUnit 9.6.16 e phpdbg como driver de cobertura. O phpdbg acompanha a instalação do PHP, portanto não foi necessária nenhuma extensão adicional. A medição ficou restrita às duas classes originais exercitadas pelos testes PHP e não executou nenhum teste de sistema. O comando consta no README e pode ser repetido.
+
+| Alvo | Cobertura de linha |
+| --- | --- |
+| `LeaveRequestService::getLeaveStatusesByNames()` | 100% (3 de 3 linhas executáveis) |
+| `LeaveEntitlementDao::getValidLeaveEntitlements()` | 100% (16 de 16 linhas executáveis) |
+| Classe `LeaveRequestService` | 2,34% (3 de 128 linhas) |
+| Classe `LeaveEntitlementDao` | 3,95% (16 de 405 linhas) |
+
+Os dois métodos sob teste estão totalmente cobertos no critério de linha. Em `getLeaveStatusesByNames()`, a decisão `isset()` tem as duas saídas exercitadas: o caso de nomes válidos cobre o retorno e o caso de nome inexistente, acrescentado nesta revisão, cobre o lançamento da exceção. O método `getValidLeaveEntitlements()` não possui decisões, de modo que a cobertura de linha não informa nada sobre a variação de comportamento da consulta; essa variação é tratada pela tabela de decisão e pelo ponto de fronteira registrados no Plano de Testes.
+
+A cobertura das classes inteiras é baixa porque os casos foram projetados para dois métodos, não para as classes. O número indica o que os testes alcançam e não é utilizado como medida de qualidade.
+
+Não foi utilizado o JaCoCo. O projeto Maven desta contribuição não possui código de produção em Java: as únicas classes Java são os próprios testes de sistema, e o sistema sob teste é a aplicação PHP em execução no servidor de demonstração. Medir cobertura de bytecode Java não informaria nada sobre o código exercitado.
+
+#### Projeto da automação de sistema
+
+Os testes de sistema não implementam o padrão Page Object: a lógica do Selenium está nas próprias classes de teste, em métodos auxiliares internos. A escolha mantém cada caso em um único arquivo, ao custo de menor reaproveitamento caso a interface mude. O padrão é citado na análise do projeto de terceiros em Playwright, no Plano de Testes.
