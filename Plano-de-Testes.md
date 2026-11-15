@@ -202,4 +202,4 @@ Usei o Codex (OpenAI) para auxiliar na escolha da jornada, na redação da Issue
 
 ### Revisão posterior à implementação — Issue #8
 
-A [Issue #8](https://github.com/masmangan/literate-lamp/issues/8) registra as correções posteriores à #3. Os testes PHP revisados passaram localmente em 15/11/2026: `OK (3 tests, 6 assertions)`. As classes Java foram compiladas, mas a nova execução dos testes de sistema permanece pendente de execução pelo participante. A revisão independente foi apoiada pelo Claude Code e as correções pelo Codex (OpenAI).
+A [Issue #8](https://github.com/masmangan/literate-lamp/issues/8) registra as correções posteriores à #3. Os testes PHP revisados passaram localmente em 15/11/2026: `OK (3 tests, 6 assertions)`. A execução integrada pelo participante terminou em 15/11/2026 às 17h48min14s: dois testes Java sem falhas ou erros, PHPUnit com `OK (3 tests, 6 assertions)` e `BUILD SUCCESS`. O relatório de execução registra a duração, as ocorrências de preparação e o resultado da revisão. A revisão independente foi apoiada pelo Claude Code e as correções pelo Codex (OpenAI).
