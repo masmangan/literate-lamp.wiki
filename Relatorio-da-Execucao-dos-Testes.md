@@ -94,6 +94,9 @@ Os testes de sistema foram executados com Java, Selenium e JUnit. Os testes unit
 
 **Resultado final do Maven:** BUILD SUCCESS.
 
+<img width="1454" height="486" alt="image" src="https://github.com/user-attachments/assets/ae3a409f-4dba-40aa-9b26-521b85b2426c" />
+
+
 #### Ajustes na automação
 
 Nas execuções anteriores, o teste leu uma coluna incorreta ao verificar a duração do pedido e apresentou StaleElementReferenceException durante a atualização da tabela.
