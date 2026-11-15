@@ -12,9 +12,14 @@ O OrangeHRM é um sistema de gestão de recursos humanos com funcionalidades com
 
 ## Organização do relatório
 
-- [Plano de Testes](https://github.com/masmangan/literate-lamp/wiki/Plano-de-Testes): jornada, objetivos, análise crítica dos testes existentes, técnicas e casos planejados.
-- [Relatório da Execução dos Testes](https://github.com/masmangan/literate-lamp/wiki/Relatorio-da-Execucao-dos-Testes): resultados, evidências, correções na automação e limitações.
-- [Código e instruções de Fernando Kunst](https://github.com/masmangan/literate-lamp/tree/main/fernando-kunst): testes, dependências e preparação do ambiente.
+As quatro seções pedidas no enunciado estão distribuídas assim:
+
+- **Introdução:** esta página, nas seções Introdução e Preparação e execução.
+- **Objetivos:** [Plano de Testes](https://github.com/masmangan/literate-lamp/wiki/Plano-de-Testes), seção Objetivos — jornada do usuário.
+- **Casos de teste:** [Plano de Testes](https://github.com/masmangan/literate-lamp/wiki/Plano-de-Testes), seção Casos de teste planejados, com a análise crítica dos testes existentes e as técnicas utilizadas.
+- **Resultado dos testes:** [Relatório da Execução dos Testes](https://github.com/masmangan/literate-lamp/wiki/Relatorio-da-Execucao-dos-Testes), com resultados, evidências, correções na automação e limitações.
+
+O [código e as instruções](https://github.com/masmangan/literate-lamp/tree/main/fernando-kunst) estão na pasta `fernando-kunst`, com testes, dependências e preparação do ambiente.
 
 ## Preparação e execução — Fernando Kunst
 

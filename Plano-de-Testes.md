@@ -3,7 +3,7 @@
 **Responsável:** Fernando Kunst ([@fernandoEK](https://github.com/fernandoEK))  
 **Issue:** https://github.com/masmangan/literate-lamp/issues/1
 
-### Jornada do usuário
+### Objetivos — jornada do usuário
 
 Como colaborador, quero solicitar um dia de licença e consultar o pedido em **My Leave** para confirmar seu registro e acompanhar sua situação.
 
@@ -20,6 +20,12 @@ Como colaborador, quero solicitar um dia de licença e consultar o pedido em **M
 **Fluxo alternativo — Tipo de licença obrigatório:** o colaborador informa as datas, mantém **Leave Type** sem seleção e clica em **Apply**. O sistema exibe **Required** abaixo do campo e mantém o formulário disponível para correção. A mensagem foi observada em uma verificação manual no servidor de demonstração.
 
 ### Análise dos testes existentes
+
+#### Tipos de teste disponíveis no código original
+
+No commit `56e23b3b09e7af29317a0943523b825843fff527`, o arquivo `phpunit.xml` declara 22 suítes de teste, organizadas por módulo do sistema. No plugin de licenças, em `src/plugins/orangehrmLeavePlugin/test`, os testes estão separados pelo alvo que exercitam: `Api` com 24 arquivos, `Service` com 12, `Dao` com 8, além de `Entity`, `Dto` e `Entitlement`. O cliente web, escrito em Vue, usa Jest com `@vue/test-utils`.
+
+Os testes de `Service` simulam as dependências e exercitam a lógica do serviço. Os de `Dao` carregam fixtures e consultam o banco de teste. Os de `Api` exercitam os endpoints da aplicação. Nesta contribuição foram analisados em profundidade um método de `Service` e três de `Dao`, por corresponderem aos níveis unitário e de integração dos casos planejados. Os testes de `Api` e os do cliente web não foram analisados, por estarem fora da jornada escolhida.
 
 #### Teste de sistema externo — Playwright
 
