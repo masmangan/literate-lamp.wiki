@@ -88,7 +88,7 @@ A análise dos exemplos apresentados foi realizada por leitura do código. Esses
 
 **Relação com a jornada:** a consulta identifica direitos de licença disponíveis para o período da solicitação.
 
-**Técnicas:** particionamento de equivalência e tabela de decisão parcial para os filtros de colaborador, tipo e período.
+**Técnicas:** particionamento de equivalência, tabela de decisão parcial para os filtros de colaborador, tipo e período, e análise de valor limite no início da validade.
 
 Na revisão documental de 15/11/2026, os quatro registros então existentes foram explicitados na tabela, sem nova execução. Na revisão da Issue #8, foi acrescentado R5, com nova execução registrada no Relatório.
 
@@ -180,10 +180,10 @@ A versão do OrangeHRM, os dados concretos, as dependências e os comandos de ex
 
 Código e testes oficiais do OrangeHRM:
 
-- https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLeavePlugin/test/Dao/LeaveEntitlementDaoTest.php
-- https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLeavePlugin/test/Service/LeaveRequestServiceTest.php
-- https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLeavePlugin/Service/LeaveRequestService.php
-- https://github.com/orangehrm/orangehrm/blob/main/src/plugins/orangehrmLeavePlugin/config/routes.yaml
+- https://github.com/orangehrm/orangehrm/blob/56e23b3b09e7af29317a0943523b825843fff527/src/plugins/orangehrmLeavePlugin/test/Dao/LeaveEntitlementDaoTest.php
+- https://github.com/orangehrm/orangehrm/blob/56e23b3b09e7af29317a0943523b825843fff527/src/plugins/orangehrmLeavePlugin/test/Service/LeaveRequestServiceTest.php
+- https://github.com/orangehrm/orangehrm/blob/56e23b3b09e7af29317a0943523b825843fff527/src/plugins/orangehrmLeavePlugin/Service/LeaveRequestService.php
+- https://github.com/orangehrm/orangehrm/blob/56e23b3b09e7af29317a0943523b825843fff527/src/plugins/orangehrmLeavePlugin/config/routes.yaml
 - https://github.com/orangehrm/orangehrm/wiki/5.x-development-guide
 
 Projeto externo em Playwright:
