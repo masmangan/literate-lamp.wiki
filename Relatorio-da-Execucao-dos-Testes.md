@@ -62,6 +62,21 @@ BUILD SUCCESS
 **Código do teste:**  
 https://github.com/masmangan/literate-lamp/commit/12413b78442acb4cdb7406834d56f00902f4930b
 
+#### Reexecução após correção — 15/11/2026
+
+Durante a reexecução, ocorreu uma falha de sincronização ao abrir o menu do pedido. A classe foi ajustada para localizar novamente os elementos após atualizações da lista e identificar o pedido pelo comentário único da execução.
+
+A confirmação do cancelamento passou a consultar a página de detalhes do mesmo identificador do pedido. Na execução conjunta das 12h48, o pedido 188 foi confirmado como Cancelled.
+
+Resultado pelo Maven:
+
+```text
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+O aviso de compatibilidade CDP entre Selenium e Chrome permaneceu no console. Os dois testes de sistema passaram nessa execução.
+
 ### Uso de IA
 
 Usei o Codex (OpenAI) para auxiliar na implementação, no diagnóstico da falha e na redação deste registro.
