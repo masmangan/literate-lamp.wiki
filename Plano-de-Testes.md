@@ -33,6 +33,16 @@ O método `testSearchLeaveEntitlementsSorting()`, da classe `LeaveEntitlementDao
 
 Como ponto positivo, verifica a quantidade de registros e compara cada resultado com o registro esperado na mesma posição. Isso ajuda a detectar resultados incompletos e erros de ordenação. O método analisado cobre uma direção e um campo de ordenação. Ordem crescente, resultado vazio e nomes iguais são outros cenários a examinar na suíte. A leitura desse método, isoladamente, não permite concluir se esses cenários estão cobertos por outros testes.
 
+#### Testes oficiais da consulta utilizada no CT-INT-01
+
+No commit `56e23b3b09e7af29317a0943523b825843fff527`, `testGetValidLeaveEntitlements()` chama o DAO para o colaborador 1 e tipo 2 em dois períodos, esperando um direito correspondente em cada consulta. `testGetValidLeaveEntitlementsMultipleLeavePeriods()` mantém esses filtros e consulta intervalos que atravessam períodos de licença, verificando situações com direitos em ambos os períodos, somente no primeiro ou somente no segundo. Ambos conferem quantidade e conteúdo por meio de `_compareEntitlements()`.
+
+Esses métodos exercitam a seleção por datas e a combinação de direitos de períodos diferentes. As consultas mantêm colaborador e tipo fixos, mas a fixture contém registros de outros colaboradores e tipos; portanto, não é correto afirmar que esses filtros estejam totalmente sem cobertura. O CT-INT-01 torna sua verificação explícita e isolada: prepara um registro divergente apenas no colaborador e outro apenas no tipo, além de um fora do período. O incremento é a clareza do isolamento de cada filtro, não uma alegação de exclusividade ou superioridade sobre a suíte oficial.
+
+A revisão do CT-INT-01 acrescenta um registro cujo início de validade coincide com a data consultada, verificando esse ponto de fronteira inclusivo. Esse caso não representa análise completa dos limites. A análise dos testes oficiais foi feita por leitura dos dois métodos e da fixture, sem executar esses testes oficiais nesta atividade.
+
+Fonte: [LeaveEntitlementDaoTest.php](https://github.com/orangehrm/orangehrm/blob/56e23b3b09e7af29317a0943523b825843fff527/src/plugins/orangehrmLeavePlugin/test/Dao/LeaveEntitlementDaoTest.php) e [fixture LeaveEntitlement.yml](https://github.com/orangehrm/orangehrm/blob/56e23b3b09e7af29317a0943523b825843fff527/src/plugins/orangehrmLeavePlugin/test/fixtures/LeaveEntitlement.yml).
+
 #### Teste unitário oficial — Conversão dos nomes de status
 
 O método `testGetLeaveStatusByNames()`, da classe `LeaveRequestServiceTest`, verifica se `SCHEDULED` é convertido para o identificador `2` e se um nome inválido provoca `InvalidArgumentException`.
@@ -51,7 +61,7 @@ A análise dos três exemplos foi realizada por leitura do código. Esses testes
 
 **Relação com a jornada:** a conversão de status dá suporte à seleção das situações dos pedidos consultados.
 
-**Técnica:** particionamento de equivalência, considerando uma lista com vários nomes válidos.
+**Técnica:** particionamento de equivalência: lista com nomes válidos e lista contendo nome inexistente.
 
 **Pré-condições:** código e dependências PHP do OrangeHRM disponíveis no ambiente de teste.
 
@@ -65,6 +75,8 @@ A análise dos três exemplos foi realizada por leitura do código. Esses testes
 3. Comparar o retorno com o resultado esperado.
 
 **Resultado esperado:** `[2, 1]`, mantendo a correspondência e a ordem dos nomes informados.
+
+**Complemento da revisão — entrada inválida:** em um segundo método de teste, preparar o mesmo fornecedor de status, chamar `getLeaveStatusesByNames(['STATUS INEXISTENTE'])` e esperar `InvalidArgumentException`.
 
 **Automação planejada:** PHP com PHPUnit, exercitando o código original do OrangeHRM. A execução será integrada ao Maven junto aos testes Java.
 
@@ -86,8 +98,9 @@ Na revisão de 15/11/2026, os quatro registros planejados e já executados foram
 | R2 / ID 2 | Não | Sim | Sim | Não |
 | R3 / ID 3 | Sim | Não | Sim | Não |
 | R4 / ID 4 | Sim | Sim | Não | Não |
+| R5 / ID 5 — início da validade igual à data consultada | Sim | Sim | Sim | Sim |
 
-Os quatro registros têm saldo positivo e não estão excluídos. A tabela cobre a combinação válida e a negação isolada de cada um dos três filtros. Não cobre todas as combinações possíveis, limites de datas, saldo esgotado ou registros excluídos.
+Os cinco registros têm saldo positivo e não estão excluídos. A tabela cobre a combinação válida e a negação isolada de cada um dos três filtros. R5 acrescenta a verificação de um ponto de fronteira: `from_date = 2026-11-30`, igual à data consultada, com inclusão esperada. A técnica adicional é análise de valor limite nesse ponto específico. R5 repete a combinação lógica de R1 e não constitui uma regra lógica independente. Não são cobertos todos os limites, todas as combinações possíveis, saldo esgotado ou registros excluídos.
 
 **Pré-condições:** código e dependências PHP do OrangeHRM disponíveis, MySQL iniciado, banco `orangehrm_fernando_test` criado e configuração de conexão preparada. Não é necessária uma instalação web local completa.
 
@@ -96,6 +109,7 @@ Os quatro registros têm saldo positivo e não estão excluídos. A tabela cobre
 - Um direito do colaborador B, tipo X, no mesmo período.
 - Um direito do colaborador A, tipo Y, no mesmo período.
 - Um direito do colaborador A, tipo X, em período totalmente separado da consulta.
+- Na revisão, um direito do colaborador A, tipo X, válido de 30/11/2026 a 31/12/2026, iniciando exatamente na data consultada.
 
 **Passos:**
 1. Carregar os registros no banco de teste.
@@ -104,7 +118,7 @@ Os quatro registros têm saldo positivo e não estão excluídos. A tabela cobre
 4. Conferir a quantidade e os identificadores dos registros retornados.
 5. Encerrar a conexão ao final do teste, eliminando a tabela temporária e os dados preparados.
 
-**Resultado esperado:** retornar somente o primeiro registro, correspondente ao colaborador, tipo e período consultados.
+**Resultado esperado após a revisão:** retornar os IDs `[1, 5]`, em ordem crescente: o registro válido original e o registro no limite inicial inclusivo. O resultado original `[1]` corresponde à versão anterior com quatro registros.
 
 **Automação implementada:** PHP com PHPUnit, DAO e mapeamento Doctrine originais e MySQL real. O teste utiliza tabela temporária com esquema reduzido, sem chaves estrangeiras; portanto, não valida a integridade referencial nem a instalação completa. A execução está integrada ao Maven junto aos testes Java.
 
@@ -127,7 +141,7 @@ Os quatro registros têm saldo positivo e não estão excluídos. A tabela cobre
 
 **Resultado esperado:** exibir **Required** abaixo de **Leave Type** e manter o formulário disponível para correção.
 
-**Automação planejada:** Java, Selenium WebDriver e JUnit, com execução pelo Maven.
+**Automação implementada:** Java, Selenium WebDriver e JUnit, com execução pelo Maven.
 
 #### CT-SIS-02 — Solicitar um dia de licença e consultar o pedido
 
@@ -150,7 +164,7 @@ Os quatro registros têm saldo positivo e não estão excluídos. A tabela cobre
 6. Localizar o pedido e conferir seus dados.
 7. Cancelar o pedido criado pelo teste ao finalizar.
 
-**Resultado esperado:** o pedido aparece em **My Leave** com o tipo de licença, a data e a duração de um dia correspondentes aos dados enviados.
+**Resultado esperado:** o envio apresenta aviso de sucesso; o pedido aparece em **My Leave**, identificado pelo comentário único, com o tipo, a data, a duração de um dia e situação **Pending Approval**. Após o cancelamento, a página de detalhes do mesmo identificador do pedido apresenta **Cancelled**. A limpeza de segurança tenta cancelar um pedido remanescente após falha, sem substituir o erro original; seu sucesso não é garantido se a interface estiver indisponível.
 
 **Automação planejada:** Java, Selenium WebDriver e JUnit, com execução pelo Maven.
 
@@ -185,3 +199,7 @@ Servidor de demonstração:
 ### Uso de IA
 
 Usei o Codex (OpenAI) para auxiliar na escolha da jornada, na redação da Issue, na análise dos trechos de código e no planejamento e na redação dos casos de teste, incluindo a revisão documental de 15/11/2026 e a explicitação da tabela de decisão dos registros já utilizados.
+
+### Revisão posterior à implementação — Issue #8
+
+A [Issue #8](https://github.com/masmangan/literate-lamp/issues/8) registra as correções posteriores à #3. Os testes PHP revisados passaram localmente em 15/11/2026: `OK (3 tests, 6 assertions)`. As classes Java foram compiladas, mas a nova execução dos testes de sistema permanece pendente de execução pelo participante. A revisão independente foi apoiada pelo Claude Code e as correções pelo Codex (OpenAI).
