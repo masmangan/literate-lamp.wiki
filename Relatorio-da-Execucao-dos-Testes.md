@@ -77,6 +77,35 @@ BUILD SUCCESS
 
 O aviso de compatibilidade CDP entre Selenium e Chrome permaneceu no console. Os dois testes de sistema passaram nessa execução.
 
-### Uso de IA
+### Execução integrada pelo Maven — 15/11/2026
 
-Usei o Codex (OpenAI) para auxiliar na implementação, no diagnóstico da falha e na redação deste registro.
+A execução terminou às 14h54, com duração de 31,532 segundos e resultado BUILD SUCCESS.
+
+| Caso | Verificação | Resultado |
+| --- | --- | --- |
+| CT-UNI-01 | Converter nomes de status em identificadores, preservando a ordem. | Passou |
+| CT-INT-01 | Filtrar direitos de licença por colaborador, tipo e período usando o DAO original. | Passou |
+| CT-SIS-01 | Verificar a obrigatoriedade de Leave Type. | Passou |
+| CT-SIS-02 | Solicitar um dia de licença, consultar em My Leave e cancelar o pedido criado. | Passou |
+
+Os testes de sistema foram executados com Java, Selenium e JUnit. Os testes unitário e de integração foram executados com PHPUnit, acionado pelo Maven.
+
+**Resultado do PHPUnit:** OK (2 tests, 4 assertions).
+
+**Resultado final do Maven:** BUILD SUCCESS.
+
+#### Ajustes na automação
+
+Nas execuções anteriores, o teste leu uma coluna incorreta ao verificar a duração do pedido e apresentou StaleElementReferenceException durante a atualização da tabela.
+
+A automação foi corrigida para localizar a coluna pelo título Number of Days e buscar novamente os elementos quando suas referências ficarem inválidas. Essas falhas não comprovam defeitos do OrangeHRM.
+
+#### Limitações
+
+O teste de integração utiliza o DAO e o mapeamento Doctrine originais, conectados ao MySQL local. Foram inseridos quatro registros em uma tabela temporária com esquema reduzido e sem chaves estrangeiras. O caso verifica os filtros da consulta, mas não valida a integridade referencial nem a instalação completa do sistema.
+
+Os testes de sistema utilizam a demonstração pública do OrangeHRM. Seus dados podem ser alterados por outros usuários ou reinicializados.
+
+#### Uso de IA
+
+Foi utilizado o Codex, da OpenAI, como apoio à elaboração dos testes, configuração do Maven, diagnóstico de erros e redação da documentação. Os testes foram executados pelo participante.
