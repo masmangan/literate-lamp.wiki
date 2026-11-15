@@ -49,7 +49,7 @@ O método `testGetLeaveStatusByNames()`, da classe `LeaveRequestServiceTest`, ve
 
 Foi classificado como unitário porque simula o método que fornece os status e exercita a lógica real de conversão. Como ponto positivo, cobre uma entrada válida e uma inválida. No método analisado, há um exemplo de cada situação. Uma lista vazia e uma lista com vários status são outros casos a considerar.
 
-A análise dos três exemplos foi realizada por leitura do código. Esses testes existentes ainda não foram executados nesta atividade.
+A análise dos exemplos apresentados foi realizada por leitura do código. Esses testes existentes ainda não foram executados nesta atividade.
 
 ### Casos de teste planejados
 
@@ -78,7 +78,7 @@ A análise dos três exemplos foi realizada por leitura do código. Esses testes
 
 **Complemento da revisão — entrada inválida:** em um segundo método de teste, preparar o mesmo fornecedor de status, chamar `getLeaveStatusesByNames(['STATUS INEXISTENTE'])` e esperar `InvalidArgumentException`.
 
-**Automação planejada:** PHP com PHPUnit, exercitando o código original do OrangeHRM. A execução será integrada ao Maven junto aos testes Java.
+**Automação implementada:** PHP com PHPUnit, exercitando o código original do OrangeHRM. A execução está integrada ao Maven junto aos testes Java.
 
 #### CT-INT-01 — Consultar direitos de licença do colaborador
 
@@ -90,7 +90,7 @@ A análise dos três exemplos foi realizada por leitura do código. Esses testes
 
 **Técnicas:** particionamento de equivalência e tabela de decisão parcial para os filtros de colaborador, tipo e período.
 
-Na revisão de 15/11/2026, os quatro registros planejados e já executados foram explicitados na tabela abaixo. Não houve nova execução nem inclusão de novos cenários nesta revisão.
+Na revisão documental de 15/11/2026, os quatro registros então existentes foram explicitados na tabela, sem nova execução. Na revisão da Issue #8, foi acrescentado R5, com nova execução registrada no Relatório.
 
 | Regra / registro | Colaborador corresponde? | Tipo corresponde? | Período se sobrepõe? | Retornar na consulta? |
 | --- | --- | --- | --- | --- |
@@ -166,7 +166,7 @@ Os cinco registros têm saldo positivo e não estão excluídos. A tabela cobre 
 
 **Resultado esperado:** o envio apresenta aviso de sucesso; o pedido aparece em **My Leave**, identificado pelo comentário único, com o tipo, a data, a duração de um dia e situação **Pending Approval**. Após o cancelamento, a página de detalhes do mesmo identificador do pedido apresenta **Cancelled**. A limpeza de segurança tenta cancelar um pedido remanescente após falha, sem substituir o erro original; seu sucesso não é garantido se a interface estiver indisponível.
 
-**Automação planejada:** Java, Selenium WebDriver e JUnit, com execução pelo Maven.
+**Automação implementada:** Java, Selenium WebDriver e JUnit, com execução pelo Maven.
 
 ### Organização da implementação
 
