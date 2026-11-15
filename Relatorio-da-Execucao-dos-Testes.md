@@ -129,7 +129,7 @@ Foi utilizado o Codex, da OpenAI, como apoio à elaboração dos testes, configu
 
 ### Revisão posterior — Issue #8 (15/11/2026)
 
-**Situação:** validação PHP concluída; nova execução integrada com Selenium pendente do participante. O BUILD SUCCESS das 14h54 permanece como histórico da versão anterior e não comprova esta revisão.
+**Situação:** revisão validada por nova execução integrada do participante, concluída às 17h48min14s em 15/11/2026, conforme o registro abaixo. O BUILD SUCCESS das 14h54 permanece como histórico da versão anterior.
 
 Foram revisados os localizadores e as verificações de datas dos testes de sistema. O CT-SIS-02 passa a localizar o pedido pelo comentário único e verificar separadamente data, tipo, situação Pending Approval e duração. O cancelamento continua verificado na página do próprio pedido; uma tentativa adicional de limpeza registra eventual falha sem substituir a falha original. Essas alterações Java foram compiladas com `mvn -o -f fernando-kunst/pom.xml test-compile`, com BUILD SUCCESS. Essa compilação não executou Selenium.
 
@@ -150,3 +150,13 @@ Foram revisados os localizadores e as verificações de datas dos testes de sist
 - [Atividade desta revisão — Issue #8](https://github.com/masmangan/literate-lamp/issues/8)
 
 **IA nesta revisão:** sugestões auditadas com apoio do Claude Code; avaliação, correções, compilação e execução PHP com apoio do Codex (OpenAI). Nenhum teste Selenium foi executado pelo Codex nesta revisão.
+
+#### Execução integrada da revisão — 15/11/2026, 17h48
+
+Execução realizada pelo participante com Maven e PHP 8.3 explícito. Resultado Java: `Tests run: 2, Failures: 0, Errors: 0, Skipped: 0`. Resultado PHP: `OK (3 tests, 6 assertions)`, em 0,190 segundo. Resultado final: **BUILD SUCCESS**, duração total de **27,337 segundos**, término em **15/11/2026 às 17h48min14s (UTC−3)**.
+
+Os quatro identificadores de casos foram mantidos. O CT-UNI-01 possui agora dois métodos de teste; por isso o total é de cinco testes automatizados, distribuídos em quatro casos documentados. O CT-INT-01 confirmou `[1, 5]`, incluindo o ponto de fronteira inicial.
+
+**Ocorrências anteriores à aprovação:** na tentativa concluída às 17h40, a camada `.oxd-form-loader` interceptou cliques nos dois testes Java. Foram acrescentadas esperas pela liberação do formulário e repetição do clique quando interceptado dentro do tempo limite. Na tentativa concluída às 17h44, o CT-SIS-01 passou, mas CAN - Personal não estava disponível para seleção no CT-SIS-02; o teste parou antes de enviar pedido. O participante restaurou a pré-condição e confirmou a disponibilidade do tipo antes da execução aprovada. Não foi determinada a causa da alteração dos dados no servidor compartilhado.
+
+A execução aprovada valida a versão revisada nesses cenários e condições. As limitações de banco reduzido, cobertura parcial e ambiente público compartilhado permanecem. O trecho de console foi fornecido pelo participante; não foram inventados identificadores de pedido nem resultados adicionais.
