@@ -115,7 +115,7 @@ A automação foi corrigida para localizar a coluna pelo título Number of Days 
 
 #### Limitações
 
-O teste de integração utiliza o DAO e o mapeamento Doctrine originais, conectados ao MySQL local. Foram inseridos quatro registros em uma tabela temporária com esquema reduzido e sem chaves estrangeiras. O caso verifica os filtros da consulta, mas não valida a integridade referencial nem a instalação completa do sistema.
+O teste de integração utiliza o DAO e o mapeamento Doctrine originais, conectados ao MySQL local. Na execução das 14h54, foram inseridos quatro registros em uma tabela temporária com esquema reduzido e sem chaves estrangeiras. O caso verifica os filtros da consulta, mas não valida a integridade referencial nem a instalação completa do sistema.
 
 Os testes de sistema utilizam a demonstração pública do OrangeHRM. Seus dados podem ser alterados por outros usuários ou reinicializados.
 
@@ -147,11 +147,14 @@ Foram revisados os localizadores e as verificações de datas dos testes de sist
 - [CT-INT-01 — 09cfcf7](https://github.com/masmangan/literate-lamp/commit/09cfcf7)
 - [Correção de sincronização e identificação — 4f39518](https://github.com/masmangan/literate-lamp/commit/4f39518)
 - [Integração ao Maven e leitura da duração — 1ae5f76](https://github.com/masmangan/literate-lamp/commit/1ae5f76)
+- [Revisão dos testes e documentação — 414e80f](https://github.com/masmangan/literate-lamp/commit/414e80fd59f23090aaadf376cb779aa11e5cbb56)
 - [Atividade desta revisão — Issue #8](https://github.com/masmangan/literate-lamp/issues/8)
 
 **IA nesta revisão:** sugestões auditadas com apoio do Claude Code; avaliação, correções, compilação e execução PHP com apoio do Codex (OpenAI). Nenhum teste Selenium foi executado pelo Codex nesta revisão.
 
 #### Execução integrada da revisão — 15/11/2026, 17h48
+
+O pedido 177 foi criado e confirmado como Cancelled na página do próprio pedido. O identificador consta no relatório local do Surefire da execução das 17h48.
 
 Execução realizada pelo participante com Maven e PHP 8.3 explícito. Resultado Java: `Tests run: 2, Failures: 0, Errors: 0, Skipped: 0`. Resultado PHP: `OK (3 tests, 6 assertions)`, em 0,190 segundo. Resultado final: **BUILD SUCCESS**, duração total de **27,337 segundos**, término em **15/11/2026 às 17h48min14s (UTC−3)**.
 
