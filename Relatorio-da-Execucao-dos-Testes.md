@@ -126,3 +126,27 @@ Os quatro casos implementados passaram na execução integrada. Não foi confirm
 #### Uso de IA
 
 Foi utilizado o Codex, da OpenAI, como apoio à elaboração dos testes, configuração do Maven, diagnóstico de erros e redação da documentação. Os testes foram executados pelo participante.
+
+### Revisão posterior — Issue #8 (15/11/2026)
+
+**Situação:** validação PHP concluída; nova execução integrada com Selenium pendente do participante. O BUILD SUCCESS das 14h54 permanece como histórico da versão anterior e não comprova esta revisão.
+
+Foram revisados os localizadores e as verificações de datas dos testes de sistema. O CT-SIS-02 passa a localizar o pedido pelo comentário único e verificar separadamente data, tipo, situação Pending Approval e duração. O cancelamento continua verificado na página do próprio pedido; uma tentativa adicional de limpeza registra eventual falha sem substituir a falha original. Essas alterações Java foram compiladas com `mvn -o -f fernando-kunst/pom.xml test-compile`, com BUILD SUCCESS. Essa compilação não executou Selenium.
+
+**CT-UNI-01:** foi acrescentado um método com `STATUS INEXISTENTE`, esperando `InvalidArgumentException`.
+
+**CT-INT-01:** foi acrescentado o ID 5, colaborador 101, tipo 1, validade de 30/11/2026 a 31/12/2026. A consulta na data de 30/11/2026 retornou `[1, 5]`, conforme esperado, confirmando a inclusão nesse ponto do limite inicial. Os outros quatro registros foram preservados.
+
+**Execução PHP pelo Codex no ambiente local:** PHP 8.3, PHPUnit 9.6.16 e banco MySQL local. Resultado: `OK (3 tests, 6 assertions)`, duração de 0,177 segundo. A primeira tentativa de acesso ao MySQL foi bloqueada por uma restrição de execução da ferramenta; a repetição com acesso autorizado ao banco local terminou com sucesso. Não foi necessário alterar o código para resolver essa restrição.
+
+**Data configurável:** o CT-SIS-02 aceita `-Dleave.date=AAAA-MM-DD`, com padrão `2026-11-30`. Para outra data, garantir dia útil aceito pelo sistema, saldo válido e ausência de conflito. O CT-SIS-01 calcula sua própria data. O README apresenta o comando com PHP 8.3 explícito e as pré-condições.
+
+**Rastreabilidade das versões anteriores:**
+
+- [CT-UNI-01 — 94dbf90](https://github.com/masmangan/literate-lamp/commit/94dbf90)
+- [CT-INT-01 — 09cfcf7](https://github.com/masmangan/literate-lamp/commit/09cfcf7)
+- [Correção de sincronização e identificação — 4f39518](https://github.com/masmangan/literate-lamp/commit/4f39518)
+- [Integração ao Maven e leitura da duração — 1ae5f76](https://github.com/masmangan/literate-lamp/commit/1ae5f76)
+- [Atividade desta revisão — Issue #8](https://github.com/masmangan/literate-lamp/issues/8)
+
+**IA nesta revisão:** sugestões auditadas com apoio do Claude Code; avaliação, correções, compilação e execução PHP com apoio do Codex (OpenAI). Nenhum teste Selenium foi executado pelo Codex nesta revisão.
