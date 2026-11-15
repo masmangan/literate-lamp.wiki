@@ -22,20 +22,20 @@ Os testes de sistema usam Java, Selenium e JUnit contra o servidor de demonstra�
 
 O clone do OrangeHRM deve ficar ao lado de literate-lamp. Foi utilizado o commit `56e23b3b09e7af29317a0943523b825843fff527`, com as dependências instaladas por `composer install --working-dir=../orangehrm/src --no-scripts`, a partir da raiz de literate-lamp.
 
-Com Java, Maven, PHP com pdo_mysql e MySQL preparados, execute na raiz de literate-lamp:
-
-```bash
-mvn -f fernando-kunst/pom.xml test
-```
-
-O Maven compila os testes Java para Java 17 e executa os casos Java e PHP. No ambiente macOS utilizado, o executável PHP 8.3 pode ser indicado explicitamente:
+Com Java, Maven, PHP com pdo_mysql e MySQL preparados, execute na raiz de literate-lamp. No ambiente macOS utilizado, indique o PHP 8.3 explicitamente:
 
 ```bash
 mvn -f fernando-kunst/pom.xml "-Dphp.executable=$(brew --prefix php@8.3)/bin/php" test
+```
+
+O Maven compila os testes Java para Java 17 e executa os casos Java e PHP. Em outro ambiente com PHP compatível no PATH, também é possível executar:
+
+```bash
+mvn -f fernando-kunst/pom.xml test
 ```
 
 O [README de Fernando Kunst](https://github.com/masmangan/literate-lamp/blob/main/fernando-kunst/README.md) detalha versões, clone do código, criação do banco `orangehrm_fernando_test`, preparação do saldo de licença e localização dos relatórios. Essas pré-condições devem ser atendidas antes da execução.
 
 ## Uso de IA
 
-A contribuição de Fernando Kunst utilizou o Codex (OpenAI) como apoio ao planejamento, análise, implementação, diagnóstico de erros e redação, incluindo esta revisão da Wiki. Os resultados registrados são provenientes das execuções realizadas pelo participante.
+A contribuição de Fernando Kunst utilizou o Codex (OpenAI) como apoio ao planejamento, análise, implementação, diagnóstico de erros e redação, incluindo esta revisão da Wiki. Os resultados registrados são provenientes das execuções realizadas pelo participante. O Claude Code foi utilizado como apoio à revisão independente.
