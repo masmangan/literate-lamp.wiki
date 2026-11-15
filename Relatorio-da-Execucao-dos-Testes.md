@@ -46,9 +46,9 @@ https://github.com/masmangan/literate-lamp/commit/4c31b4848fbee847bbfe4abe173933
 
 **Resultado esperado:** localizar o pedido com o tipo, a data e a duração informados e realizar seu cancelamento.
 
-**Resultado observado:** o teste localizou o pedido pendente, conferiu o tipo, a data e a duração de 1 dia e executou o cancelamento. A verificação de cancelamento procura um registro com os mesmos dados e status Cancelled. Como o ambiente mantém pedidos cancelados de execuções anteriores, essa verificação ainda precisa identificar exclusivamente o pedido recém-criado.
+**Resultado observado em 14/11/2026:** o teste localizou o pedido pendente, conferiu o tipo, a data e a duração de 1 dia e executou o cancelamento. Naquela versão, a verificação procurava um registro com os mesmos dados e status Cancelled, sem identificar exclusivamente o pedido recém-criado. Essa limitação foi corrigida em 15/11/2026, conforme a reexecução registrada abaixo.
 
-**Situação:** passou na execução observada, com a limitação de identificação do cancelamento descrita acima.
+**Situação em 14/11/2026:** passou na execução observada, com a limitação histórica descrita acima. Para a versão corrigida, consultar os registros de 15/11/2026.
 
 **Validação conjunta pelo Maven:**
 
@@ -81,6 +81,10 @@ O aviso de compatibilidade CDP entre Selenium e Chrome permaneceu no console. Os
 
 A execução terminou às 14h54, com duração de 31,532 segundos e resultado BUILD SUCCESS.
 
+**Ambiente desta execução:** macOS ARM64, Java 27 no terminal (compilação para Java 17), Maven 3.10.0, Chrome 157, Selenium 4.52.0, JUnit 5.11.4, PHP 8.3.36, Composer 2.11.2, PHPUnit 9.6.16 e MySQL 8.4.13. Os testes de sistema acessaram o OrangeHRM OS 5.9 de demonstração. Para os testes PHP, foi utilizado o código original no commit `56e23b3b09e7af29317a0943523b825843fff527`.
+
+**Reprodução:** os pré-requisitos, os dados de conexão e os comandos estão no [README de Fernando Kunst](https://github.com/masmangan/literate-lamp/blob/main/fernando-kunst/README.md). Implementação registrada na [Issue #3](https://github.com/masmangan/literate-lamp/issues/3).
+
 | Caso | Verificação | Resultado |
 | --- | --- | --- |
 | CT-UNI-01 | Converter nomes de status em identificadores, preservando a ordem. | Passou |
@@ -97,6 +101,12 @@ Os testes de sistema foram executados com Java, Selenium e JUnit. Os testes unit
 <img width="1454" height="486" alt="image" src="https://github.com/user-attachments/assets/ae3a409f-4dba-40aa-9b26-521b85b2426c" />
 
 
+#### Detalhamento dos casos PHP
+
+**CT-UNI-01:** o método original `getLeaveStatusesByNames()` recebeu `['SCHEDULED', 'PENDING APPROVAL']`, com o fornecedor de status simulado retornando `1 => PENDING APPROVAL` e `2 => SCHEDULED`. O retorno observado foi `[2, 1]`, conforme esperado. O teste também verificou uma chamada ao fornecedor simulado.
+
+**CT-INT-01:** o DAO original consultou o colaborador 101, tipo 1 e período de 30/11/2026 a 30/11/2026. Foram preparados quatro registros: ID 1 correspondente aos três filtros; ID 2 de outro colaborador; ID 3 de outro tipo; ID 4 com validade em 2025. O retorno observado foi somente `[1]`, conforme esperado. Também foi verificado o nome do banco utilizado. Esses registros correspondem às quatro regras da tabela de decisão parcial explicitada na revisão do plano de 15/11/2026.
+
 #### Ajustes na automação
 
 Nas execuções anteriores, o teste leu uma coluna incorreta ao verificar a duração do pedido e apresentou StaleElementReferenceException durante a atualização da tabela.
@@ -108,6 +118,10 @@ A automação foi corrigida para localizar a coluna pelo título Number of Days 
 O teste de integração utiliza o DAO e o mapeamento Doctrine originais, conectados ao MySQL local. Foram inseridos quatro registros em uma tabela temporária com esquema reduzido e sem chaves estrangeiras. O caso verifica os filtros da consulta, mas não valida a integridade referencial nem a instalação completa do sistema.
 
 Os testes de sistema utilizam a demonstração pública do OrangeHRM. Seus dados podem ser alterados por outros usuários ou reinicializados.
+
+#### Conclusão desta execução
+
+Os quatro casos implementados passaram na execução integrada. Não foi confirmado defeito do OrangeHRM nos cenários exercitados. As falhas anteriores descritas neste relatório foram relacionadas à preparação do ambiente e à automação. Esse resultado se limita aos casos e às condições registrados e não demonstra ausência de defeitos no restante do sistema.
 
 #### Uso de IA
 
