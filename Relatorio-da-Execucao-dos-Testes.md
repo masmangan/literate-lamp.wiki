@@ -157,6 +157,8 @@ Execução realizada pelo participante com Maven e PHP 8.3 explícito. Resultado
 
 Os quatro identificadores de casos foram mantidos. O CT-UNI-01 possui agora dois métodos de teste; por isso o total é de cinco testes automatizados, distribuídos em quatro casos documentados. O CT-INT-01 confirmou `[1, 5]`, incluindo o ponto de fronteira inicial.
 
+<img width="1680" height="726" alt="image" src="https://github.com/user-attachments/assets/f784cdf6-bf47-43e3-b1f2-98f815d42ae1" />
+
 **Ocorrências anteriores à aprovação:** na tentativa concluída às 17h40, a camada `.oxd-form-loader` interceptou cliques nos dois testes Java. Foram acrescentadas esperas pela liberação do formulário e repetição do clique quando interceptado dentro do tempo limite. Na tentativa concluída às 17h44, o CT-SIS-01 passou, mas CAN - Personal não estava disponível para seleção no CT-SIS-02; o teste parou antes de enviar pedido. O participante restaurou a pré-condição e confirmou a disponibilidade do tipo antes da execução aprovada. Não foi determinada a causa da alteração dos dados no servidor compartilhado.
 
 A execução aprovada valida a versão revisada nesses cenários e condições. As limitações de banco reduzido, cobertura parcial e ambiente público compartilhado permanecem. O trecho de console foi fornecido pelo participante; não foram inventados identificadores de pedido nem resultados adicionais.
